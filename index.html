@@ -2527,8 +2527,8 @@
         <div id="proj-filters" class="mt-9 flex flex-wrap gap-2.5" data-reveal data-delay="100">
           <button class="pill active" data-filter="all">All Projects</button>
           <button class="pill" data-filter="web">Web Apps</button>
-          <button class="pill" data-filter="fullstack">Full-Stack / Software</button>
-          <button class="pill" data-filter="systems">Hardware & Embedded</button>
+          <button class="pill" data-filter="fullstack">Desktop / Full-Stack</button>
+          <button class="pill" data-filter="mobile">Mobile Apps</button>
         </div>
         <div id="projects-grid" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal="scale-up" data-delay="160"></div>
       </div>
@@ -3427,65 +3427,90 @@
     ];
     const PROJECTS = [
       {
-        id: 'portfolio-web', title: 'Personal Portfolio Web Application', cat: 'web', catLabel: 'Web App', year: '2024', seed: 'portfolio-site',
-        desc: 'My primary personal web development project built from scratch using HTML5, CSS3, and JavaScript — featuring real-time themes, interactive mini-games, and responsive layout.',
-        tags: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind', 'Responsive'],
-        features: ['14 Custom Selectable Color Themes with real-time UI switching', 'Interactive Mini-Games integrated between portfolio sections', 'Scroll-driven profile avatar transformation and nav icon rail'],
-        arch: [['layout', 'Frontend', 'Vanilla JS · Tailwind CSS · Custom Tokens'], ['palette', 'Themes', 'CSS Variables · LocalStorage Persistence'],
-        ['gamepad-2', 'Interactive', 'Custom Canvas & DOM Mini-Game Engines'], ['globe', 'Hosting', 'GitHub Pages Deployment']],
-        challenges: [['Dynamic color theme engine', 'Built CSS variable design tokens allowing zero-lag theme transitions.'],
-        ['Scroll animation performance', 'Optimized requestAnimationFrame loop for 60fps avatar morphing and canvas particle physics.']],
-        metrics: ['100% Custom Code', '14 Theme Palettes', '100 Lighthouse'],
-        demo: 'https://ali-nex.github.io/', repo: 'https://github.com/ali-nex/ali-nex.github.io'
+        id: 'pharmacy-system',
+        title: 'Pharmacy Management System',
+        cat: 'fullstack',
+        catLabel: 'Desktop / Full-Stack',
+        year: '2026',
+        seed: 'pharmacy-system',
+        image: 'https://opengraph.githubassets.com/1/alihassanaziz110-ux/Pharmacy-Management-System',
+        desc: 'Offline-first pharmacy management desktop app for billing, inventory, batch/expiry tracking, reports, and receipt printing, with a companion mobile app.',
+        tags: ['Electron', 'React', 'TypeScript', 'Prisma', 'SQLite', 'Capacitor'],
+        features: ['POS billing with discount/tax/profit calculation and receipt printing', 'Inventory, stock batches, expiry alerts, and sales reports', 'Local Wi-Fi sync server and companion mobile app'],
+        arch: [['monitor', 'Desktop App', 'Electron + React + Vite + TypeScript'], ['database', 'Database', 'Prisma + SQLite (offline-first local DB)'], ['wifi', 'Sync', 'Local Wi-Fi sync server for desktop-mobile connectivity'], ['smartphone', 'Mobile', 'Capacitor + React companion app']],
+        challenges: [['Offline-first workflow', 'Designed local SQLite/Prisma data flow so core pharmacy operations work without internet.'], ['Desktop + mobile consistency', 'Built sync/receipt flows to keep billing and stock operations usable across devices.']],
+        metrics: ['Offline-First', 'Desktop + Mobile', 'POS + Inventory'],
+        demo: 'https://github.com/alihassanaziz110-ux/Pharmacy-Management-System',
+        repo: 'https://github.com/alihassanaziz110-ux/Pharmacy-Management-System'
       },
       {
-        id: 'radar-system', title: 'Arduino Radar Security System', cat: 'systems', catLabel: 'Hardware / Embedded', year: '2023', seed: 'radar-arduino',
-        desc: 'Arduino-based ultrasonic radar security system that sweeps 180 degrees using a servo motor, detecting nearby obstacle distances and visualizing radar sweeps.',
-        tags: ['Arduino Uno', 'Ultrasonic HC-SR04', 'Servo Motor', 'C++', 'Processing'],
-        features: ['180-degree continuous pan servo sweep', 'Real-time ultrasonic distance calculation & obstacle detection', 'Radar display visualization in Processing/GUI interface'],
-        arch: [['cpu', 'Microcontroller', 'Arduino Uno R3 ATmega328P'], ['radio', 'Sensor', 'HC-SR04 Ultrasonic Distance Sensor'],
-        ['compass', 'Actuator', 'SG90 Micro Servo Motor'], ['award', 'Recognition', 'Selected for College Science & Hardware Exhibition']],
-        challenges: [['Ultrasonic noise filtering', 'Applied median signal filtering to eliminate false distance spikes during rapid rotation.'],
-        ['Servo jitter reduction', 'Separated power rails to prevent motor draw from resetting microcontroller logic.']],
-        metrics: ['180° Coverage', '100% Real-time', 'College Exhibition Winner'],
-        demo: 'https://github.com/ali-nex', repo: 'https://github.com/ali-nex'
+        id: 'sms-desktop',
+        title: 'A.H. School & Academy SMS (Desktop)',
+        cat: 'fullstack',
+        catLabel: 'Desktop / Full-Stack',
+        year: '2026',
+        seed: 'school-sms-desktop',
+        image: 'https://opengraph.githubassets.com/1/alihassanaziz110-ux/AH-School-Academy-SMS-Desktop',
+        desc: 'Offline-first School Management System for A.H. School & Academy (Kacha Khuh Campus), packaged as a Windows desktop app with backend, sync engine, and migrations.',
+        tags: ['Electron', 'React', 'TypeScript', 'Node.js', 'Express', 'SQL'],
+        features: ['Role-based access for admin, clerk, teacher, accountant, and student/parent portal', 'Fee challans, attendance, academics, and campus management workflows', 'Offline-first local storage with bidirectional sync and audit logging'],
+        arch: [['monitor', 'Desktop Shell', 'Electron + NSIS Windows packaging'], ['server', 'Backend API', 'Node.js + Express + JWT + RBAC'], ['refresh-cw', 'Sync Engine', 'Outbox queue + push/pull conflict handling'], ['database', 'Data Layer', 'SQL migrations and local/cloud sync model']],
+        challenges: [['Offline sync conflicts', 'Implemented versioned outbox sync with conflict rules for financial vs non-financial records.'], ['Unified school operations', 'Combined regular school and evening academy workflows in one role-based system.']],
+        metrics: ['RBAC Roles', 'Offline Sync', 'Windows Desktop'],
+        demo: 'https://github.com/alihassanaziz110-ux/AH-School-Academy-SMS-Desktop',
+        repo: 'https://github.com/alihassanaziz110-ux/AH-School-Academy-SMS-Desktop'
       },
       {
-        id: 'blind-glasses', title: 'Blind Assistance Glasses', cat: 'systems', catLabel: 'Hardware / Assistive', year: '2023', seed: 'assistive-glasses',
-        desc: 'Assistive wearable glasses prototype designed for visually impaired individuals, providing real-time audio/buzzer alert feedback as obstacles approach.',
-        tags: ['Arduino', 'Ultrasonic Sensor', 'Buzzer', 'C++', 'Wearable Tech'],
-        features: ['Compact wearable frame integration with ultrasonic sensing', 'Proportional buzzer audio alert frequency based on distance', 'Low-power portable battery operation'],
-        arch: [['glasses', 'Frame', '3D-Engineered Lightweight Headset Mount'], ['cpu', 'Controller', 'Arduino Nano / Micro System'],
-        ['volume-2', 'Feedback', 'Piezo Buzzer Haptic/Audio Alert Mechanism'], ['award', 'Recognition', 'Selected & Exhibited at College Project Expo']],
-        challenges: [['Response latency', 'Optimized sensor polling cycle down to <15ms for immediate obstacle detection.'],
-        ['Power efficiency', 'Implemented sleep modes between sonar pulses to extend portable battery run-time.']],
-        metrics: ['<15ms Latency', 'Hands-Free', 'Exhibition Selection'],
-        demo: 'https://github.com/ali-nex', repo: 'https://github.com/ali-nex'
+        id: 'sms-mobile',
+        title: 'A.H. School & Academy SMS (Mobile)',
+        cat: 'mobile',
+        catLabel: 'Mobile App',
+        year: '2026',
+        seed: 'school-sms-mobile',
+        image: 'https://opengraph.githubassets.com/1/alihassanaziz110-ux/AH-School-Academy-SMS-Mobile',
+        desc: 'Mobile client for the A.H. School & Academy SMS platform, built with React + Capacitor for Android and designed for offline-first school operations.',
+        tags: ['React', 'TypeScript', 'Capacitor', 'Android', 'Vite', 'Firebase'],
+        features: ['Mobile-friendly SMS workflows for staff and student/parent access', 'Attendance/QR, challan, and ID-card related UI components', 'Offline-first local store with sync-ready client architecture'],
+        arch: [['smartphone', 'Mobile App', 'Capacitor + React + TypeScript'], ['layers', 'Frontend', 'Vite build with reusable SMS UI components'], ['cloud', 'Integration', 'Firebase client integration and backend-ready sync flow'], ['shield', 'Access', 'Role-based screens for school operations']],
+        challenges: [['Mobile + desktop consistency', 'Shared the SMS client approach so workflows stay aligned with the desktop system.'], ['Offline usability', 'Kept local-store based flows for use in low-connectivity environments.']],
+        metrics: ['Android Ready', 'Offline-First', 'SMS Client'],
+        demo: 'https://github.com/alihassanaziz110-ux/AH-School-Academy-SMS-Mobile',
+        repo: 'https://github.com/alihassanaziz110-ux/AH-School-Academy-SMS-Mobile'
       },
       {
-        id: 'taxi-booking', title: 'Taxi Booking Application', cat: 'fullstack', catLabel: 'Software App', year: '2024', seed: 'taxi-booking',
-        desc: 'Desktop/Web taxi reservation and management application with fare estimation, driver assignment, passenger management, and ride tracking.',
-        tags: ['Java', 'JavaFX', 'OOP', 'SQL', 'Data Structures'],
-        features: ['Passenger and driver profile registration & management', 'Algorithmic fare estimation based on distance and vehicle class', 'Real-time ride status updates and history logs'],
-        arch: [['car', 'Application', 'Java GUI / OOP Architecture'], ['database', 'Database', 'SQL Database for Drivers & Rides'],
-        ['calculator', 'Billing', 'Distance & Class-based Fare Calculation Engine'], ['users', 'Auth', 'Role-based access (Driver vs Rider)']],
-        challenges: [['Driver allocation matching', 'Implemented queue-based nearest-driver assignment algorithm.'],
-        ['Data integrity', 'Utilized transaction locks to avoid double-booking drivers across concurrent requests.']],
-        metrics: ['Full CRUD Support', 'Role-Based Access', 'Academic Distinction'],
-        demo: 'https://github.com/ali-nex', repo: 'https://github.com/ali-nex'
+        id: 'library-management-system',
+        title: 'Library Management System (LBMS)',
+        cat: 'web',
+        catLabel: 'Web App / PHP',
+        year: '2026',
+        seed: 'library-management',
+        image: 'https://opengraph.githubassets.com/1/alihassanaziz110-ux/Library-Management-System',
+        desc: 'Web-based Library Management System for managing books, categories, members, and issue/return workflows with admin and student portals.',
+        tags: ['HTML', 'CSS', 'PHP', 'MySQL', 'XAMPP'],
+        features: ['Admin portal for books, categories, members, and issue/return management', 'Student portal and public pages for library access', 'PHP/MySQL backend with database setup scripts'],
+        arch: [['layout', 'Frontend', 'HTML + CSS multi-page interface'], ['server', 'Backend', 'PHP (PDO) application logic'], ['database', 'Database', 'MySQL schema/setup (XAMPP friendly)'], ['users', 'Portals', 'Admin and student workflows']],
+        challenges: [['Simple local deployment', 'Structured the app to run easily on XAMPP with default local configuration.'], ['Clear role workflows', 'Separated admin and student-facing pages for practical library operations.']],
+        metrics: ['Admin + Student', 'PHP + MySQL', 'XAMPP Ready'],
+        demo: 'https://github.com/alihassanaziz110-ux/Library-Management-System',
+        repo: 'https://github.com/alihassanaziz110-ux/Library-Management-System'
       },
       {
-        id: 'uni-mgmt', title: 'University Management System', cat: 'fullstack', catLabel: 'Software App', year: '2024', seed: 'university-system',
-        desc: 'Comprehensive university administration software managing student enrollment, course registration, grading, department records, and faculty data.',
-        tags: ['C++', 'Java', 'File Handling', 'OOP', 'Data Structures'],
-        features: ['Student & Faculty profile records and course enrollment', 'Automatic GPA & Grade point calculator', 'Course prerequisite checking and fee record generation'],
-        arch: [['graduation-cap', 'Core System', 'Object-Oriented Programming (OOP)'], ['file-text', 'Records', 'Persistent File Handling & SQL Database'],
-        ['shield-check', 'Security', 'Admin & Student portal authorization'], ['award', 'Feature', 'Transcript and GPA calculation module']],
-        challenges: [['Complex record relations', 'Designed clean class inheritance structures for Faculty, Student, and Course entities.'],
-        ['File persistence reliability', 'Implemented structured binary and text record saving to prevent data corruption.']],
-        metrics: ['Multi-Department', 'GPA Auto-calc', 'Robust OOP Architecture'],
-        demo: 'https://github.com/ali-nex', repo: 'https://github.com/ali-nex'
-      },
+        id: 'ah-school-foundation-website',
+        title: 'A.H. School Foundation Website',
+        cat: 'web',
+        catLabel: 'Web App',
+        year: '2026',
+        seed: 'ah-school-foundation',
+        image: 'https://opengraph.githubassets.com/1/alihassanaziz110-ux/AH-School-Foundation-Website',
+        desc: 'Static school website for A.H. School Foundation with English and Urdu pages, admissions information, and a responsive public-facing design.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'Responsive', 'Bilingual'],
+        features: ['English and Urdu pages for home, about, and admissions', 'Responsive static website with custom styling and JS interactions', 'Organized image/assets structure for school branding and content'],
+        arch: [['layout', 'Frontend', 'Static HTML pages'], ['palette', 'Styling', 'Custom CSS responsive layout'], ['code-2', 'Interactivity', 'Vanilla JavaScript'], ['globe', 'Content', 'Bilingual English/Urdu site structure']],
+        challenges: [['Bilingual presentation', 'Built parallel English and Urdu pages for accessible communication.'], ['Lightweight deployment', 'Kept the site fully static for easy hosting and fast loading.']],
+        metrics: ['Bilingual', 'Static Site', 'Responsive UI'],
+        demo: 'https://github.com/alihassanaziz110-ux/AH-School-Foundation-Website',
+        repo: 'https://github.com/alihassanaziz110-ux/AH-School-Foundation-Website'
+      }
     ];
     const TIMELINE = [
       {
@@ -4101,7 +4126,7 @@
       $('#projects-grid').innerHTML = PROJECTS.map((p, i) => `
     <article class="proj lift group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel" data-cat="${p.cat}" data-idx="${i}" data-cursor="view">
       <div class="relative aspect-[16/10] overflow-hidden">
-        <img src="https://picsum.photos/seed/${p.seed}/800/500.jpg" alt="${p.title} preview" width="800" height="500" loading="lazy"
+        <img src="${p.image || `https://picsum.photos/seed/${p.seed}/800/500.jpg`}" alt="${p.title} preview" width="800" height="500" loading="lazy"
           class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]">
         <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
         <span class="absolute left-3 top-3 rounded-md bg-black/45 px-2 py-1 font-mono text-[9.5px] uppercase tracking-wider text-white/90 backdrop-blur">${p.catLabel}</span>
@@ -4173,7 +4198,7 @@
       const p = PROJECTS[i];
       $('#pm-content').innerHTML = `
     <div class="relative h-56 w-full overflow-hidden sm:h-64">
-      <img src="https://picsum.photos/seed/${p.seed}-wide/1200/500.jpg" alt="${p.title}" class="h-full w-full object-cover">
+      <img src="${p.imageWide || p.image || `https://picsum.photos/seed/${p.seed}-wide/1200/500.jpg`}" alt="${p.title}" class="h-full w-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-t from-[var(--card)] via-transparent to-transparent"></div>
     </div>
     <div class="px-6 pb-14 sm:px-9">
